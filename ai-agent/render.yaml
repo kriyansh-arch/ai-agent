@@ -1,0 +1,13 @@
+# Render.com blueprint for free deployment
+# Deploy: connect your GitHub repo at https://dashboard.render.com and add this blueprint, or create a Web Service manually.
+services:
+  - type: web
+    name: ai-agent
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DEFAULT_GEMINI_MODEL
+        value: gemini-2.5-flash

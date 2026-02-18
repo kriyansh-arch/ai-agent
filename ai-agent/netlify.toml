@@ -1,0 +1,11 @@
+# Netlify: deploy the frontend only. Backend must run on Render/Railway.
+# In Netlify dashboard: set env var BACKEND_URL = your backend URL (e.g. https://ai-agent-xxx.onrender.com)
+
+[build]
+  command = "sh netlify-build.sh"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
